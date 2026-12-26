@@ -15,7 +15,6 @@ This portfolio showcases my skills, education, and projects, and includes my CV 
 - Git & GitHub
 
 ## Projects featured
-- Hospital Management System — Java, JDBC, Servlets, MySQL
 - Disease Diagnosis Chatbot — Python, NLP, TensorFlow, Flask
 - Vehicle Tracking / Fleet Intelligence — React, Leaflet
 - Server Security in Cloud Computing using Blockchain — Python, Flask, Blockchain, AWS, MySQL
