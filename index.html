@@ -1,304 +1,149 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Portfolio | Java Full Stack Developer</title>
-  <link rel="stylesheet" href="style.css"/>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-</head>
-<body>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spandana Kokkula — Java Full Stack Developer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+:root{--bg:#0b1020;--card:#141b33;--text:#eef1ff;--muted:#a7b0d0;--violet:#7c5cff;--teal:#22d3ee;--pink:#f472b6}
+body{background:radial-gradient(900px 500px at 15% -5%,#2b1b69 0,transparent 60%),radial-gradient(800px 450px at 95% 10%,#083344 0,transparent 55%),var(--bg);color:var(--text);line-height:1.6}
+nav{position:sticky;top:0;backdrop-filter:blur(12px);background:rgba(11,16,32,.75);display:flex;justify-content:space-between;align-items:center;padding:16px 6%;z-index:10;border-bottom:1px solid rgba(255,255,255,.07)}
+.logo{font-weight:800;font-size:1.25rem;background:linear-gradient(90deg,var(--violet),var(--teal));-webkit-background-clip:text;color:transparent}
+nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:.95rem}nav a:hover{color:#fff}
+section{padding:72px 6%;max-width:1150px;margin:auto}
+.hero{padding-top:90px;text-align:left}
+.badge{display:inline-block;padding:6px 14px;border:1px solid rgba(124,92,255,.5);border-radius:999px;color:#c4b5fd;font-size:.85rem;margin-bottom:20px;background:rgba(124,92,255,.12)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.1}h1 span{background:linear-gradient(90deg,var(--violet),var(--teal),var(--pink));-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:640px;margin:20px 0 30px;font-size:1.08rem}
+.btn{display:inline-block;padding:13px 28px;border-radius:999px;text-decoration:none;font-weight:700;margin-right:12px;transition:.25s}
+.btn-p{background:linear-gradient(90deg,var(--violet),#2563eb);color:#fff;box-shadow:0 10px 30px rgba(124,92,255,.35)}
+.btn-o{border:1px solid rgba(255,255,255,.25);color:var(--text)}.btn:hover{transform:translateY(-3px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:55px}
+.stat,.card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:26px;transition:.3s}
+.stat:hover,.card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.6);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.stat b{font-size:1.9rem;display:block;background:linear-gradient(90deg,var(--teal),var(--violet));-webkit-background-clip:text;color:transparent}
+.stat span,.card p{color:var(--muted)}
+h2{font-size:2rem;margin-bottom:8px}.sub{color:var(--muted);margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:18px}
+.i1{background:linear-gradient(135deg,#7c5cff,#2563eb)}.i2{background:linear-gradient(135deg,#0891b2,#22d3ee)}.i3{background:linear-gradient(135deg,#db2777,#f472b6)}
+.tags{margin:16px 0}.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:rgba(124,92,255,.16);color:#c4b5fd;margin:0 6px 6px 0}
+.card a{color:var(--teal);font-weight:700;text-decoration:none}
+.skill{margin-bottom:18px}.skill div{display:flex;justify-content:space-between;margin-bottom:7px}
+.bar{height:9px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--teal))}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}@media(max-width:760px){.two{grid-template-columns:1fr}nav .links{display:none}}
+footer{text-align:center;padding:45px 6%;color:var(--muted);border-top:1px solid rgba(255,255,255,.07)}
+footer a{color:var(--teal);text-decoration:none;margin:0 10px}
 
-  <!-- ========== NAVBAR ========== -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-logo">&lt;/&gt; Spandana Kokkula<span class="dot">.</span></div>
-    <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.cursor{display:inline-block;width:3px;height:1em;background:var(--teal);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.code-card{background:rgba(13,18,38,.85);border:1px solid rgba(124,92,255,.45);border-radius:20px;padding:0;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 60px rgba(124,92,255,.25);animation:float 5s ease-in-out infinite;transform:rotate(1.5deg)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(1.5deg)}50%{transform:translateY(-14px) rotate(.5deg)}}
+.code-head{display:flex;gap:8px;padding:14px 18px;background:rgba(255,255,255,.05);align-items:center}
+.dot{width:12px;height:12px;border-radius:50%}.code-head span{color:var(--muted);font-size:.85rem;margin-left:8px}
+.code-card pre{padding:22px;font-family:'Consolas',monospace;font-size:.92rem;line-height:1.75;overflow-x:auto}
+.kw{color:#c4b5fd}.str{color:#6ee7b7}.cls{color:#7dd3fc}.cm{color:#64748b}
+.chips{margin-top:26px}.chip{display:inline-block;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);margin:0 8px 10px 0;font-size:.88rem;animation:float 6s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:.7s}.chip:nth-child(3){animation-delay:1.4s}.chip:nth-child(4){animation-delay:2.1s}
 
-  <!-- ========== HERO SECTION ========== -->
-  <section class="hero" id="home">
-    <canvas id="smokeCanvas"></canvas>
-       <div class="hero-content">
-        <div class="hero-image-wrap">
-          
-      <p class="hero-greeting">👋 Hello, I'm</p>
-      <h1 class="hero-name">Spandana</h1>
-      <h2 class="hero-title">Java Full Stack Developer</h2>
-      <p class="hero-desc">
-        I'm an MCA graduate building practical full-stack skills with Java, Spring Boot, React, and MySQL through hands-on projects and continuous learning.
-      </p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="#contact" class="btn btn-outline">Hire Me</a>
-      </div>
-      <div class="hero-socials">
-        <a href="https://github.com/Kokkulaspandana" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/spandana-kokkula-084a57281" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="mailto:spandanakokkula70@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-      </div>
-    </div>
-    </div>
-    <div class="hero-image-wrap">
-      <div class="hero-image-ring">
-        <div class="hero-avatar">
-        <img src="spandana.jpeg" style="width:100%; height:100%;object-fit: cover; border-radius: 50%;"/>
-        </div>
-      </div>
-      <div class="hero-badge badge-spring">Spring Boot</div>
-      <div class="hero-badge badge-java">Java</div>
-      <div class="hero-badge badge-react">React</div>
-    </div>
-  </section>
-
-  <!-- ========== ABOUT SECTION ========== -->
-  <section class="about" id="about">
-    <div class="section-header">
-      <span class="section-tag">Who I Am</span>
-      <h2 class="section-title">About Me</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-card glass">
-        <div class="about-icon-wrap"><i class="fas fa-user-tie"></i></div>
-        <h3>Background</h3>
-        <p>I'm a passionate Java Full Stack Developer fresher skilled in Java, Spring Boot, React, and MySQL, and currently strengthening my practical coding skills through projects and daily learning.</p>
-      </div>
-      <div class="about-card glass">
-        <div class="about-icon-wrap"><i class="fas fa-graduation-cap"></i></div>
-        <h3>Education</h3>
-        <p>Master of Computer Applications (MCA) from Osmania University (2023–2025). Strong foundation in Object-Oriented Programming, DBMS, Data Structures, and System Design.</p>
-      </div>
-      <div class="about-card glass">
-        <div class="about-icon-wrap"><i class="fas fa-briefcase"></i></div>
-        <h3>Experience</h3>
-        <p>Passionate fresher focused on building responsive web applications using Java and Spring Boot. Continuously improving full stack development skills through hands-on projects and self-learning.</p>
-      </div>
-      <div class="about-card glass highlight-card">
-        <div class="stats-row">
-          <div class="stat">
-            <span class="stat-num">3</span>
-            <span class="stat-label">Projects</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num">5+</span>
-            <span class="stat-label">Technologies</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num">MCA</span>
-            <span class="stat-label">Qualified</span>
-          </div>
-        </div>
-        <a href="Spandana_java.pdf" class="btn btn-primary" style="margin-top:1.5rem; display:inline-block;">Download CV <i class="fas fa-download"></i></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== SKILLS SECTION ========== -->
-  <section class="skills" id="skills">
-    <div class="section-header">
-      <span class="section-tag">What I Know</span>
-      <h2 class="section-title">My Skills</h2>
-    </div>
-    <div class="skills-grid">
-      <!-- Backend -->
-      <div class="skill-group">
-        <h3 class="skill-group-title"><i class="fas fa-server"></i> Backend</h3>
-        <div class="skill-item">
-          <div class="skill-info"><span>Java</span><span>70%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-info"><span>Spring Boot (basics)</span><span>55%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="55"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-info"><span>REST APIs</span><span>60%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="60"></div></div>
-        </div>
-        
-        <div class="skill-item">
-          <div class="skill-info"><span>JDBC / Servlets</span><span>65%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
-        </div>
-      </div>
-
-      <!-- Frontend -->
-      <div class="skill-group">
-        <h3 class="skill-group-title"><i class="fas fa-laptop-code"></i> Frontend</h3>
-        <div class="skill-item">
-          <div class="skill-info"><span>HTML & CSS</span><span>75%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-info"><span>JavaScript</span><span>65%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-info"><span>Responsive Web Design</span><span>70%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-info"><span>React.js</span><span>60%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="60"></div></div>
-        </div>
-        
-        <div class="skill-item">
-          <div class="skill-info"><span>Bootstrap</span><span>65%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
-        </div>
-      </div>
-
-      <!-- Database & Tools -->
-      <div class="skill-group">
-        <h3 class="skill-group-title"><i class="fas fa-database"></i> Database & Tools</h3>
-        <div class="skill-item">
-          <div class="skill-info"><span>MySQL / SQL</span><span>70%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
-        </div>
-  
-        <div class="skill-item">
-          <div class="skill-info"><span>Git & GitHub</span><span>65%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
-        </div>
-        
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== PROJECTS SECTION ========== -->
-  <section class="projects" id="projects">
-    <div class="section-header">
-      <span class="section-tag">What I've Built</span>
-      <h2 class="section-title">Projects</h2>
-    </div>
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-img">
-          <div class="project-top"><i class="fa-solid fa-robot"></i></div>
-        </div>
-        <div class="project-info">
-          <div class="project-tags">
-            <span class="tag">PYTHON</span>
-            <span class="tag">NLP</span>
-            <span class="tag">DJANGO</span>
-            <span class="tag">MYSQL</span>
-            <span class="tag">TENSORFLOW</span>
-          </div>
-          <h3 style="color:#0f172a;">Disease Diagnosis Chatbot</h3>
-          <p style="color:#475569">An AI-powered chatbot that predicts possible diseases based on user symptoms using Natural Language Processing and machine learning models, built with Python, Django and TensorFlow.</p>
-          <p><a href="https://github.com/Kokkulaspandana/Disease-Diagnosis-Chatbot" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;">View Code on GitHub</a></p>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img">
-          <div class="project-top"><i class="fa-solid fa-cubes"></i></div>
-        </div>
-        <div class="project-info">
-          <div class="project-tags">
-            <span class="tag">PYTHON</span>
-            <span class="tag">FLASK</span>
-            <span class="tag">BLOCKCHAIN</span>
-            <span class="tag">AWS</span>
-            <span class="tag">MYSQL</span>
-          </div>
-          <h3 style="color:#0f172a;">Server Security in Cloud computing using Blockchain</h3>
-          <p style="color:#475569">A secure cloud server architecture using blockchain-based authentication with decentralized security to ensure data integrity, REST APIs, MySQL database, and deployed on AWS.</p>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img">
-          <div class="project-top"><i class="fa-solid fa-location-dot"></i></div>
-        </div>
-        <div class="project-info">
-          <div class="project-tags">
-            <span class="tag">REACT.JS</span>
-            <span class="tag">LEAFLET</span>
-            <span class="tag">JAVASCRIPT</span>
-          </div>
-          <h3 style="color:#0f172a;">Vehicle Tracking / Fleet Intelligence</h3>
-          <p style="color:#475569">A React and Leaflet application for vehicle route tracking and Hyderabad route visualisation.</p>
-        </div>
-      </div>
-    </div>
-
-      
-  </section>
-
-  <!-- ========== CONTACT SECTION ========== -->
-  <section class="contact" id="contact">
-    <div class="section-header">
-      <span class="section-tag">Get In Touch</span>
-      <h2 class="section-title">Contact Me</h2>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-info">
-        <p class="contact-desc">Have a project in mind or want to collaborate? I'm always open to discussing new opportunities. Let's build something great together!</p>
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-          <div>
-            <span class="contact-label">Email</span>
-            <a href="mailto:spandanakokkula70@gmail.com">spandanakokkula70@gmail.com</a>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-          <div>
-            <span class="contact-label">Location</span>
-            <span>Hyderabad, Telangana, India</span>
-          </div>
-        </div>
-<div class="contact-socials">
-   
-
-    <a href="https://github.com/Kokkulaspandana" target="_blank" class="social-btn">
-    <i class="fab fa-github"></i>
-    </a>
-
-    <a href="https://www.linkedin.com/in/spandana-kokkula-084a57281" target="_blank" class="social-btn">
-    <i class="fab fa-linkedin-in"></i>
-    </a>
-
-     <a href="mailto:spandanakokkula70@gmail.com" target="_blank" class="social-btn"><i class="fas fa-envelope"></i></a>
-
+#particles{position:fixed;inset:0;z-index:-1;opacity:.55}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--violet),var(--teal),var(--pink));width:0;z-index:50}
+.reveal{opacity:0;transform:translateY(36px);transition:all .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.card{transform-style:preserve-3d;will-change:transform}
+.marquee{overflow:hidden;padding:20px 0;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}
+.marquee-track{display:inline-block;animation:scroll 22s linear infinite;font-weight:800;font-size:1.15rem;color:rgba(255,255,255,.28)}
+.marquee-track span{margin:0 26px}.marquee-track b{color:var(--teal)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(124,92,255,.16),transparent 65%);transform:translate(-50%,-50%);z-index:0}
+#top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--violet),#2563eb);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:40;box-shadow:0 12px 28px rgba(124,92,255,.4)}
+#top.show{opacity:1;pointer-events:auto}
+html{scroll-behavior:smooth}
+</style></head><body><canvas id="particles"></canvas><div id="progress"></div><div id="glow"></div>
+<nav><div class="logo">Spandana.</div><div class="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+<section class="hero"><div class="hero-grid"><div>
+<div class="badge">✦ Open to Java / Full Stack opportunities</div>
+<h1>Hi, I'm Spandana Kokkula<br><span id="role">Java Full Stack Developer</span><span class="cursor"></span></h1>
+<p>MCA graduate from Hyderabad building practical web applications with Java, Spring Boot, React and MySQL — and learning something new every day.</p>
+<a class="btn btn-p" href="#projects">View My Projects</a><a class="btn btn-o" href="https://github.com/Kokkulaspandana" target="_blank">GitHub Profile</a><a class="btn btn-o" href="Spandana_java.pdf" download>⬇ Download CV</a>
+<div class="chips"><span class="chip">☕ Java</span><span class="chip">🍃 Spring Boot</span><span class="chip">⚛️ React</span><span class="chip">🐬 MySQL</span></div>
 </div>
-      </div>
-      <form action="https://formspree.io/f/xwvzpwvq" method="POST">
-        <div class="form-group">
-          <input type="text" id="name" name="name" placeholder="Your Name" required />
-        </div>
-        <div class="form-group">
-          <input type="email" id="email" name="email" placeholder="Your Email" required />
-        </div>
-        <div class="form-group">
-          <input type="text" id="subject" name="subject" placeholder="Subject" />
-        </div>
-        <div class="form-group">
-          <textarea id="message" name="message"rows="5" placeholder="Your Message" required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-full">Send Message <i class="fas fa-paper-plane"></i></button>
-       
-      </form>
-    </div>
-  </section>
-
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer">
-    <p>Designed & Built by <span class="footer-name">Spandana</span> &copy; 2026</p>
-    <p class="footer-sub">Java Full Stack Developer | Hyderabad, India</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
+<div class="code-card"><div class="code-head"><div class="dot" style="background:#f87171"></div><div class="dot" style="background:#fbbf24"></div><div class="dot" style="background:#34d399"></div><span>Spandana.java</span></div>
+<pre><span class="kw">public class</span> <span class="cls">Spandana</span> {
+  String role = <span class="str">"Java Full Stack Developer"</span>;
+  String city = <span class="str">"Hyderabad"</span>;
+  String[] skills = {<span class="str">"Java"</span>, <span class="str">"Spring Boot"</span>,
+                     <span class="str">"React"</span>, <span class="str">"MySQL"</span>};
+  <span class="cm">// MCA 2025 · CGPA 8.3 · 4th Rank</span>
+  <span class="kw">void</span> goal() {
+    build(<span class="str">"practical software"</span>);
+    learn(<span class="str">"every single day"</span>);
+  }
+}</pre></div></div>
+<div class="stats">
+<div class="stat"><b>8.3</b><span>MCA CGPA · 4th Rank</span></div>
+<div class="stat"><b>3</b><span>Projects Built</span></div>
+<div class="stat"><b>2025</b><span>MCA Graduate</span></div>
+<div class="stat"><b>Hyderabad</b><span>Based in Telangana</span></div>
+</div></section>
+<div class="marquee"><div class="marquee-track"><span>JAVA</span><b>✦</b><span>SPRING BOOT</span><b>✦</b><span>REACT</span><b>✦</b><span>MYSQL</span><b>✦</b><span>JAVASCRIPT</span><b>✦</b><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>REST APIs</span><b>✦</b><span>GIT</span><b>✦</b><span>GITHUB</span><b>✦</b><span>JAVA</span><b>✦</b><span>SPRING BOOT</span><b>✦</b><span>REACT</span><b>✦</b><span>MYSQL</span><b>✦</b><span>JAVASCRIPT</span><b>✦</b><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>REST APIs</span><b>✦</b><span>GIT</span><b>✦</b><span>GITHUB</span><b>✦</b></div></div>
+<section id="about"><h2>About Me</h2><p class="sub">A fresher with a strong foundation and a clear goal.</p>
+<div class="card"><p>I'm an MCA graduate from Aurora's PG College, Osmania University. My goal is to become a Java Full Stack Developer and build a stable, successful career in software. I enjoy learning by building — turning concepts into working projects with clean, practical code.</p></div></section>
+<section id="skills"><h2>My Skills</h2><p class="sub">Honest levels — growing every day.</p><div class="two"><div>
+<div class="skill"><div><span>Java</span><span>70%</span></div><div class="bar"><div class="fill" style="width:70%"></div></div></div>
+<div class="skill"><div><span>HTML / CSS</span><span>75%</span></div><div class="bar"><div class="fill" style="width:75%"></div></div></div>
+<div class="skill"><div><span>JavaScript</span><span>65%</span></div><div class="bar"><div class="fill" style="width:65%"></div></div></div>
+<div class="skill"><div><span>React.js</span><span>60%</span></div><div class="bar"><div class="fill" style="width:60%"></div></div></div>
+</div><div>
+<div class="skill"><div><span>MySQL / SQL</span><span>70%</span></div><div class="bar"><div class="fill" style="width:70%"></div></div></div>
+<div class="skill"><div><span>JDBC / Servlets</span><span>65%</span></div><div class="bar"><div class="fill" style="width:65%"></div></div></div>
+<div class="skill"><div><span>Spring Boot (Basics)</span><span>55%</span></div><div class="bar"><div class="fill" style="width:55%"></div></div></div>
+<div class="skill"><div><span>Git / GitHub</span><span>65%</span></div><div class="bar"><div class="fill" style="width:65%"></div></div></div>
+</div></div></section>
+<section id="projects"><h2>Featured Projects</h2><p class="sub">Things I have built and learned from.</p><div class="grid">
+<div class="card"><div class="icon i1">🤖</div><h3>Disease Diagnosis Chatbot</h3><div class="tags"><span class="tag">PYTHON</span><span class="tag">DJANGO</span><span class="tag">TENSORFLOW</span><span class="tag">NLP</span><span class="tag">MYSQL</span></div><p>AI-powered chatbot that predicts possible diseases from user symptoms, with disease information, diet suggestions and appointment booking.</p><br><a href="https://github.com/Kokkulaspandana/Disease-Diagnosis-Chatbot" target="_blank">View Code on GitHub →</a></div>
+<div class="card"><div class="icon i2">🛰️</div><h3>Vehicle Tracking / Fleet Intelligence</h3><div class="tags"><span class="tag">REACT</span><span class="tag">LEAFLET</span><span class="tag">JAVASCRIPT</span></div><p>Live vehicle tracking dashboard for Hyderabad routes with map visualisation and fleet insights.</p></div>
+<div class="card"><div class="icon i3">🔐</div><h3>Server Security using Blockchain</h3><div class="tags"><span class="tag">PYTHON</span><span class="tag">FLASK</span><span class="tag">BLOCKCHAIN</span><span class="tag">AWS</span><span class="tag">MYSQL</span></div><p>Cloud server security system using blockchain for tamper-proof access records and secure data handling.</p></div>
+</div></section>
+<section id="education"><h2>Education</h2><p class="sub">My academic journey.</p><div class="grid">
+<div class="card"><h3>🎓 MCA (2025)</h3><p>Aurora's PG College, Osmania University<br>CGPA 8.3 · 4th Rank · Certificate of Excellence</p></div>
+<div class="card"><h3>🎓 B.Sc. Computer Science (2023)</h3><p>Mahathi Women's Degree College, Sathavahana University<br>CGPA 8.23</p></div>
+</div></section>
+<section id="contact"><h2>Let's Connect</h2><p class="sub">I'm looking for fresher opportunities in Java / Full Stack development in Hyderabad.</p>
+<a class="btn btn-p" href="mailto:spandanakokkula70@gmail.com">Email Me</a>
+<a class="btn btn-o" href="https://www.linkedin.com/in/spandana-kokkula-084a57281" target="_blank">LinkedIn</a>
+<a class="btn btn-o" href="https://github.com/Kokkulaspandana" target="_blank">GitHub</a></section>
+<footer>© 2026 Spandana Kokkula · Hyderabad, Telangana</footer>
+<script>
+const roles=["Java Full Stack Developer","React Developer","Problem Solver","Lifelong Learner"];
+let ri=0,ci=roles[0].length,del=false;const el=document.getElementById('role');
+function tick(){const word=roles[ri];
+ if(!del){ci++;if(ci>=word.length){ci=word.length;del=true;setTimeout(tick,1600);el.textContent=word;return;}}
+ else{ci--;if(ci<=0){ci=0;del=false;ri=(ri+1)%roles.length;}}
+ el.textContent=roles[ri].slice(0,ci);setTimeout(tick,del?45:85);}
+setTimeout(()=>{del=true;tick();},1800);
+</script><button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+// particles
+const cv=document.getElementById('particles'),cx=cv.getContext('2d');let W,H,pts=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;pts=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.8+.4}));}
+resize();addEventListener('resize',resize);
+(function draw(){cx.clearRect(0,0,W,H);pts.forEach(a=>{a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);cx.fillStyle='rgba(148,163,255,.8)';cx.fill();});
+pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.strokeStyle=`rgba(124,92,255,${(1-d/110)*.25})`;cx.stroke();}}));
+requestAnimationFrame(draw);})();
+// mouse glow
+addEventListener('mousemove',e=>{const g=document.getElementById('glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';});
+// scroll progress + top button
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+document.getElementById('top').classList.toggle('show',h.scrollTop>500);});
+// reveal on scroll
+document.querySelectorAll('section,.card,.stat').forEach(el=>el.classList.add('reveal'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// 3D tilt cards
+document.querySelectorAll('.card').forEach(card=>{card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`;});
+card.addEventListener('mouseleave',()=>card.style.transform='');});
+// animated counters
+document.querySelectorAll('.stat b').forEach(el=>{const target=parseFloat(el.textContent);if(isNaN(target))return;const dec=el.textContent.includes('.')?1:0;let cur=0;const step=target/50;const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t);}el.textContent=cur.toFixed(dec);},30);});
+</script></body></html>
